@@ -1,22 +1,21 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Login from "./Login";
 import Registration from "./Registration";
 
-export default function AuthModal() {
-  const [activeModal, setActiveModal] = useState(null);
-  // "login" | "register" | null
+export default function AuthModal({ onAuthenticated }) {
+  const [activeModal, setActiveModal] = useState("login"); // ✅ default to login
+
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+
+    // If already logged in, close immediately
+    if (token && onAuthenticated) {
+      onAuthenticated();
+    }
+  }, [onAuthenticated]);
 
   return (
     <>
-      {/* Example buttons (you can move these to Navbar) */}
-      <button onClick={() => setActiveModal("login")}>
-        Login
-      </button>
-
-      <button onClick={() => setActiveModal("register")}>
-        Register
-      </button>
-
       {/* LOGIN MODAL */}
       {activeModal === "login" && (
         <Login
@@ -35,3 +34,4 @@ export default function AuthModal() {
     </>
   );
 }
+ 

@@ -11,14 +11,22 @@ const Modal = ({ children, onClose }) => {
   }, [onClose]);
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
+    <div
+      className="modal-overlay"
+      onMouseDown={onClose}   // ✅ use mouseDown, not click
+    >
       <div
         className="modal-container"
-        onClick={(e) => e.stopPropagation()}
+        onMouseDown={(e) => e.stopPropagation()} // ✅ prevent bubbling
       >
-        <button className="modal-close" onClick={onClose}>
+        <button
+          type="button"
+          className="modal-close"
+          onClick={onClose}
+        >
           ✕
         </button>
+
         {children}
       </div>
     </div>

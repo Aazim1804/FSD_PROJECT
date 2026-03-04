@@ -1,0 +1,79 @@
+.reservations-page {
+  min-height: 100vh;
+  padding: 120px 80px;
+  background: #000;
+  color: white;
+}
+
+.reservation-title {
+  font-size: 32px;
+  margin-bottom: 50px;
+  color: #d4af37;
+}
+
+.reservations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.reservation-card {
+  height: 240px;
+  border-radius: 20px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.reservation-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 60px rgba(212, 175, 55, 0.3);
+}
+
+.reservation-overlay {
+  height: 100%;
+  padding: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.9),
+    rgba(0, 0, 0, 0.6)
+  );
+  backdrop-filter: blur(4px);
+}
+
+.location-title {
+  font-size: 26px;
+  font-weight: 600;
+  color: #d4af37;
+  margin-bottom: 10px;
+}
+
+.reservation-info p {
+  margin: 6px 0;
+  font-size: 15px;
+}
+
+.status-badge {
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-badge.pending {
+  background: #d4af37;
+  color: black;
+}
+
+.status-badge.confirmed {
+  background: #2ecc71;
+}
+
+.status-badge.cancelled {
+  background: #c0392b;
+}

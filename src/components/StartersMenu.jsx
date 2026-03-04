@@ -3,52 +3,64 @@ import "../Styles/Menu.css";
 
 const starters = [
   {
-    title: "Tuna Tartare",
-    desc: "Sushi-grade ahi tuna, avocado, citrus yuzu, gyoza crisps.",
-    price: "₹1,450",
-    img: "https://images.unsplash.com/photo-1761314015436-1145c9ffd4de?q=80&w=688&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    title: "Kallummakkaya Nirachathu",
+    desc: "Malabar mussels stuffed with a spiced rice fennel paste, shallow-fried to a golden crisp.",
+    price: "₹850",
+    img: "https://www.recipesaresimple.com/wp-content/uploads/2017/02/Stuffed-Mussels-Kallumakkaya-Nirachathu-kerala.jpg",
   },
   {
-    title: "Peruvian Ceviche",
-    desc: "Fresh white fish cured in tiger’s milk, red onion, cilantro.",
-    price: "₹1,350",
-    img: "https://plus.unsplash.com/premium_photo-1669261881745-1b59cb9adcfb?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-  },
-  {
-    title: "Classic Shrimp Cocktail",
-    desc: "Jumbo prawns, refined horseradish cocktail sauce, lemon.",
-    price: "₹1,550",
-    img: "https://plus.unsplash.com/premium_photo-1707648137279-ac428840539c?q=80&w=966&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-  },
-  {
-    title: "Beef Carpaccio",
-    desc: "Prime beef, arugula, parmesan shavings, truffle oil.",
-    price: "₹1,650",
-    img: "https://images.unsplash.com/photo-1727243866425-3bf2cbf7480a?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-  },
-  {
-    title: "Burrata & Heirloom Tomatoes",
-    desc: "Creamy burrata, seasonal tomatoes, basil pesto.",
+    title: "Karimeen Pollichathu",
+    desc: "Pearl Spot fish marinated in bird's eye chili masala, wrapped in charred banana leaves.",
     price: "₹1,250",
-    img: "https://plus.unsplash.com/premium_photo-1720616740784-a52a32536c44?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    img: "https://somethingiscooking.com/wp-content/uploads/2019/04/meen-2.jpg",
   },
   {
-    title: "Gambas al Ajillo",
-    desc: "Spanish garlic prawns, smoked paprika, sourdough.",
-    price: "₹1,450",
-    img: "https://images.unsplash.com/photo-1619860705619-1e0ba34091e0?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-  },
-  {
-    title: "Pan-Seared Scallops",
-    desc: "Golden scallops, cauliflower purée, pea-mint emulsion.",
-    price: "₹1,750",
-    img: "https://plus.unsplash.com/premium_photo-1718821752817-a2611010f8f6?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-  },
-  {
-    title: "Crispy Calamari Fritti",
-    desc: "Flash-fried squid, citrus aioli, marinara.",
+    title: "Chemmeen Kanthari",
+    desc: "Jumbo prawns sautéed with crushed white kanthari chilies, shallots, and fresh curry leaves.",
     price: "₹1,150",
-    img: "https://images.unsplash.com/photo-1682264895449-f75b342cbab6?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    img: "https://res.cloudinary.com/dmqmk49o1/image/upload/v1737115421/chemmeen-kanthari-fry-birds-eye-chilli-prawns-fry.jpg",
+  },
+  {
+    title: "Koonthal Pepper Roast",
+    desc: "Squid rings tossed in a dark, heavy pepper masala with crunchy coconut slivers.",
+    price: "₹950",
+    img: "https://img-global.cpcdn.com/recipes/10dc084ae32b9e1d/680x781cq80/naadan-koonthal-roastkerala-spicy-squid-fry-recipe-main-photo.jpg",
+  },
+  {
+    title: "Beef Ularthiyathu",
+    desc: "Slow-roasted prime beef chunks with black pepper and fried coconut—a Syrian Christian classic.",
+    price: "₹1,050",
+    img: "https://thefamiliarkitchen.com/wp-content/uploads/2019/06/5-IMG_5593-scaled.jpg",
+  },
+  {
+    title: "Kozhi Kaalathappam",
+    desc: "Savory steamed rice and chicken cake cubes, flash-fried and served with a ginger dip.",
+    price: "₹750",
+    img: "https://i0.wp.com/curryworld.me/wp-content/uploads/2018/06/dsc_0022-1.jpg?resize=4288%2C2848&ssl=1",
+  },
+  {
+    title: "Nadan Kozhi Porichathu",
+    desc: "Kashmiri chili-rubbed village style fried chicken with crisp curry leaf tempering.",
+    price: "₹850",
+    img: "https://gingerskillet.com/wp-content/uploads/2023/09/keralachickenfry_F.jpg",
+  },
+  {
+    title: "Koon Kurumulagu",
+    desc: "Wild button mushrooms tossed in a clarified butter pepper reduction with roasted garlic.",
+    price: "₹650",
+    img: "https://myfoodstory.com/wp-content/uploads/2020/09/Mushroom-Pepper-Fry-2.jpg",
+  },
+  {
+    title: "Parippu Vada Royale",
+    desc: "Crunchy hand-pressed lentil fritters infused with ginger and green chilies.",
+    price: "₹450",
+    img: "https://somethingiscooking.com/wp-content/uploads/2019/04/parippu-vada-2.jpg",
+  },
+  {
+    title: "Ethakka Appam & Beef",
+    desc: "Savory plantain fritters served with a signature sharp ginger-garlic reduction.",
+    price: "₹550",
+    img: "https://plus.unsplash.com/premium_photo-1714246610193-47ab117771a9?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
   },
 ];
 
@@ -59,10 +71,10 @@ const StartersMenu = () => {
     <div className="menu-page">
       {/* HEADER */}
       <section className="menu-header">
-        <span className="menu-eyebrow">RestoCabana Menu</span>
-        <h1 className="menu-title">Small Plates / Starters</h1>
+        <span className="menu-eyebrow">RestoCabana Curations</span>
+        <h1 className="menu-title">Kerala Signature Starters</h1>
         <p className="menu-subtitle">
-          Crafted beginnings — light, elegant, and designed to awaken the palate.
+          From the spice coasts to the misty highlands — an elegant journey of Kerala's finest beginnings.
         </p>
       </section>
 
@@ -72,7 +84,7 @@ const StartersMenu = () => {
         <div className="menu-list">
           {starters.map((item, index) => (
             <div
-              className="menu-item"
+              className={`menu-item ${preview.title === item.title ? "active" : ""}`}
               key={index}
               onMouseEnter={() => setPreview(item)}
             >
@@ -95,6 +107,7 @@ const StartersMenu = () => {
             <div className="menu-preview-text">
               <h3>{preview.title}</h3>
               <p>{preview.desc}</p>
+              <div className="preview-divider" />
             </div>
           </div>
         </div>

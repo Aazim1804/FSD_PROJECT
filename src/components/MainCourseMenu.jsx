@@ -3,97 +3,97 @@ import "../Styles/MenuPage.css";
 
 const mainCourseSections = [
   {
-    category: "European Classics",
+    category: "Highland Meats & Poultry",
     items: [
       {
-        name: "Beef Wellington",
-        desc: "Prime beef tenderloin coated in mushroom duxelles and prosciutto, wrapped in golden puff pastry, served with red wine demi-glace.",
-        price: "₹3,200",
+        name: "Thalassery Chicken Biryani",
+        desc: "Fragrant short-grain Khaima rice layered with slow-cooked Malabar spiced chicken, caramelized onions, and cashews.",
+        price: "₹1,850",
       },
       {
-        name: "Lobster Thermidor",
-        desc: "Lobster meat cooked in a rich brandy cream sauce, gratinated with Gruyère and served in-shell.",
-        price: "₹3,800",
+        name: "Nadan Kozhi Varutharacha",
+        desc: "Chicken simmered in a deep, dark gravy of hand-roasted coconut and heritage spices.",
+        price: "₹1,450",
       },
       {
-        name: "Osso Buco alla Milanese",
-        desc: "Braised veal shank with white wine, vegetables, gremolata, and saffron risotto.",
-        price: "₹2,900",
+        name: "Syrian Christian Beef Stew",
+        desc: "Tender beef chunks and garden vegetables slow-simmered in a sophisticated, silky coconut milk reduction.",
+        price: "₹1,650",
       },
       {
-        name: "Herb-Crusted Rack of Lamb",
-        desc: "Roasted lamb rack with Dijon-herb crust, pea-mint purée, and fondant potatoes.",
-        price: "₹3,100",
+        name: "Mutton Ishtu",
+        desc: "Succulent mutton pieces simmered in thick, first-press coconut milk with whole aromatic spices and ginger.",
+        price: "₹1,950",
       },
       {
-        name: "Dover Sole Meunière",
-        desc: "Whole sole sautéed in brown butter with lemon and parsley — a timeless French classic.",
-        price: "₹4,200",
+        name: "Kuttanadan Duck Mapas",
+        desc: "Slow-cooked duck in a creamy coconut gravy with a sharp, signature hit of black pepper and curry leaves.",
+        price: "₹1,750",
+      },
+      {
+        name: "Beef Ularthiyathu",
+        desc: "Prime beef chunks slow-roasted with black pepper, garlic, and hand-cut fried coconut slivers.",
+        price: "₹1,550",
       },
     ],
   },
   {
-    category: "Asian Specialties",
+    category: "Earth & Heritage (Vegetarian)",
     items: [
       {
-        name: "Peking Duck",
-        desc: "Crispy-skinned duck carved tableside, served with pancakes, hoisin, and scallions.",
-        price: "₹3,600",
+        name: "Avial Royale",
+        desc: "A sophisticated medley of tropical vegetables in a thick, coarse coconut and cumin-yogurt base.",
+        price: "₹950",
       },
       {
-        name: "Wagyu Beef Teppanyaki",
-        desc: "A5 Japanese Wagyu lightly seared with sea salt, garlic chips, and ponzu.",
-        price: "₹6,500",
+        name: "Olan",
+        desc: "Minimalist ash gourd and red cowpeas simmered in thin, fresh coconut milk with a drizzle of virgin coconut oil.",
+        price: "₹850",
       },
       {
-        name: "Royal Lamb Biryani",
-        desc: "Dum-cooked basmati rice layered with saffron-marinated lamb and aromatic spices.",
-        price: "₹2,200",
+        name: "Pineapple Pulissery",
+        desc: "Ripe honey-pineapple in a sweet and sour tempered yogurt-coconut gravy.",
+        price: "₹950",
       },
       {
-        name: "Black Cod with Miso",
-        desc: "Sweet miso-marinated cod broiled until caramelized and delicately flaky.",
-        price: "₹2,800",
+        name: "Mambazha Pulissery (Seasonal)",
+        desc: "A luxury preparation of whole ripe mangoes in a spiced yogurt-coconut reduction.",
+        price: "₹1,250",
+      },
+      {
+        name: "Vegetable Cashew Kurma",
+        desc: "Seasonal vegetables in a velvety white gravy enriched with cashew paste and cardamom.",
+        price: "₹1,050",
+      },
+      {
+        name: "Yam & Plantain Kalan",
+        desc: "A traditional thick, sour curry of yam and plantain with toasted black pepper and yogurt.",
+        price: "₹950",
       },
     ],
   },
   {
-    category: "Latin & Middle Eastern Icons",
+    category: "Traditional Staples",
     items: [
       {
-        name: "Argentinian Asado Steak",
-        desc: "Wood-fired ribeye grilled over open flame, served with chimichurri.",
-        price: "₹3,400",
+        name: "Signature Appam (2 pcs)",
+        desc: "Lace-edged, fermented rice hoppers with a soft, cloud-like center.",
+        price: "₹150",
       },
       {
-        name: "Moroccan Lamb Tagine",
-        desc: "Slow-cooked lamb with apricots, almonds, honey, and saffron couscous.",
-        price: "₹2,500",
+        name: "Malabar Parotta (2 pcs)",
+        desc: "Flaky, multi-layered hand-tossed flatbread grilled with clarified butter.",
+        price: "₹180",
       },
       {
-        name: "Peruvian Lomo Saltado",
-        desc: "Stir-fried beef tenderloin with onions, tomatoes, soy glaze, and crisp potatoes.",
-        price: "₹2,300",
-      },
-    ],
-  },
-  {
-    category: "Coastal & American Staples",
-    items: [
-      {
-        name: "Pan-Seared Chilean Sea Bass",
-        desc: "Buttery sea bass with wilted greens and lemon-caper emulsion.",
-        price: "₹3,200",
+        name: "Puttu & Kadala",
+        desc: "Steamed rice flour cylinders with coconut shavings, served with a spicy black chickpea curry.",
+        price: "₹450",
       },
       {
-        name: "Maryland Jumbo Lump Crab Cakes",
-        desc: "Golden crab cakes with minimal filler, remoulade, and charred citrus.",
-        price: "₹2,700",
-      },
-      {
-        name: "Wild Mushroom & Truffle Pappardelle",
-        desc: "Hand-cut pasta with porcini, chanterelles, truffle cream, and aged parmesan.",
-        price: "₹2,100",
+        name: "Nool Puttu (Idiyappam)",
+        desc: "Delicate steamed rice string hoppers, perfect for soaking up rich stews.",
+        price: "₹250",
       },
     ],
   },
@@ -104,11 +104,11 @@ const MainCourseMenu = () => {
     <div className="menu-page">
       {/* HEADER */}
       <section className="menu-header">
-        <span className="menu-eyebrow">RestoCabana</span>
+        <span className="menu-eyebrow">RestoCabana Curations</span>
         <h1 className="menu-title">Main Course</h1>
         <p className="menu-subtitle">
-          A global journey of refined flavors, signature techniques, and timeless
-          culinary traditions.
+          An aromatic journey through the highlands and hinterlands of Kerala — 
+          crafted with heritage techniques and refined spices.
         </p>
       </section>
 

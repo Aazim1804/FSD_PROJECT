@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom"; // 1. Import useNavigate
 import "../Styles/Checkout.css";
 
@@ -13,15 +13,61 @@ const Checkout = () => {
 
   const total = orderItems.reduce((sum, i) => sum + i.price, 0);
 
-  // 3. Create the click handler
-  const handlePlaceOrder = () => {
-    // In a real app, you'd validate the form inputs here
-    console.log("Order Placed:", orderItems, total);
+  const [formData, setFormData] = useState({
+    fullName: "",
+    phone: "",
+    deliveryAddress: "",
+    deliveryTime: "",
+  });
 
-    // 4. Navigate to success page and pass the total via state
-    navigate("/order-success", {
-      state: { total: total }
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
     });
+  };
+
+  // 3. Create the click handler
+  const handlePlaceOrder = async () => {
+    try {
+      const token = localStorage.getItem("token");
+
+      if (!token) {
+        alert("Please login first.");
+        return;
+      }
+
+      const response = await fetch(
+        "http://localhost:5000/api/order/create",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            ...formData,
+            orderItems,
+            total,
+          }),
+        }
+      );
+
+      const data = await response.json();
+
+      if (response.ok) {
+        alert("Order Placed Successfully!");
+        // 4. Navigate to success page and pass the total via state
+        navigate("/order-success", {
+          state: { total: total }
+        });
+      } else {
+        alert(data.message || "Something went wrong");
+      }
+    } catch (error) {
+      console.error(error);
+      alert("Server error");
+    }
   };
 
   return (
@@ -59,19 +105,41 @@ const Checkout = () => {
           <h2>Delivery Details</h2>
           <div className="form-group">
             <label>Full Name</label>
-            <input type="text" placeholder="John Doe" />
+            <input 
+              type="text" 
+              name="fullName"
+              value={formData.fullName}
+              onChange={handleChange}
+              placeholder="John Doe" 
+            />
           </div>
           <div className="form-group">
             <label>Phone Number</label>
-            <input type="tel" placeholder="+91 98765 43210" />
+            <input 
+              type="tel" 
+              name="phone"
+              value={formData.phone}
+              onChange={handleChange}
+              placeholder="+91 98765 43210" 
+            />
           </div>
           <div className="form-group">
             <label>Delivery Address</label>
-            <textarea placeholder="Street, city, landmark…" />
+            <textarea 
+              name="deliveryAddress"
+              value={formData.deliveryAddress}
+              onChange={handleChange}
+              placeholder="Street, city, landmark…" 
+            />
           </div>
           <div className="form-group">
             <label>Preferred Delivery Time</label>
-            <input type="time" />
+            <input 
+              type="time" 
+              name="deliveryTime"
+              value={formData.deliveryTime}
+              onChange={handleChange}
+            />
           </div>
 
           {/* 5. Attach the onClick handler */}

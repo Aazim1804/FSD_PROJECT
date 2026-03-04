@@ -1,0 +1,130 @@
+.track-orders-page {
+  min-height: 100vh;
+  padding: 120px 60px;
+  background: #0b0b0b;
+  color: white;
+}
+
+.track-title {
+  margin-bottom: 40px;
+  font-size: 32px;
+  font-weight: 600;
+  color: #d4af37;
+}
+
+.orders-container {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.order-card {
+  background: #111;
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid rgba(212,175,55,0.2);
+}
+
+.order-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.order-status {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.order-total {
+  font-weight: bold;
+  color: #d4af37;
+}
+
+/* Status Colors */
+.order-status.processing {
+  background: #a67c00;
+}
+
+.order-status.preparing {
+  background: #2563eb;
+}
+
+.order-status.out-for-delivery {
+  background: #9333ea;
+}
+
+.order-status.delivered {
+  background: #15803d;
+}
+.track-page {
+  padding: 120px 80px;
+  background: #000;
+  min-height: 100vh;
+  color: white;
+}
+
+.order-card {
+  background: #0f0f0f;
+  border: 1px solid #1f1f1f;
+  padding: 30px;
+  margin-bottom: 40px;
+  border-radius: 12px;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  margin-bottom: 30px;
+}
+
+.status-text {
+  color: #d4af37;
+}
+
+.progress-container {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.progress-step {
+  text-align: center;
+  flex: 1;
+}
+
+.circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #222;
+  margin: auto;
+  line-height: 40px;
+  transition: 0.4s;
+}
+
+.circle.active {
+  background: linear-gradient(135deg, #d4af37, #f1d77a);
+  color: black;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+}
+
+.step-label {
+  font-size: 12px;
+  margin-top: 8px;
+  display: block;
+  color: #777;
+}
+
+.active-text {
+  color: #d4af37;
+  font-weight: 600;
+}
+
+.order-details p {
+  margin: 6px 0;
+}

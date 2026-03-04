@@ -2,27 +2,73 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../Styles/Login.css";
 
-
 export default function Login({ onClose, onSwitchToRegister }) {
-  const [email, setEmail] = useState("admin@restocabana.com");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [showError, setShowError] = useState(false);
+  const [loading, setLoading] = useState(false);
+
   const navigate = useNavigate();
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
+    setLoading(true);
+    setError("");
+    setShowError(false);
 
-    if (email === "admin@restocabana.com" && password === "admin123") {
-      localStorage.setItem("isAdmin", "true");
+    try {
+      const res = await fetch("http://localhost:5000/api/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email, password }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        setError(data.message || "Invalid credentials");
+        setShowError(true);
+
+        // Auto-hide popup after 3 seconds
+        setTimeout(() => setShowError(false), 1000);
+        return;
+      }
+
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("role", data.role);
+
       onClose();
-      navigate("/admin-dashboard");
-    } else {
-      alert("Invalid credentials");
+
+      setTimeout(() => {
+        if (data.role === "admin") {
+          navigate("/admin-dashboard");
+        } else {
+          navigate("/");
+        }
+      }, 100);
+
+    } catch (err) {
+      setError("Server error. Please try again.");
+      setShowError(true);
+      setTimeout(() => setShowError(false), 3000);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <div className="auth-overlay">
       <div className="auth-card">
+
+        {showError && (
+          <div className="auth-toast-error">
+            <span>⚠️ {error}</span>
+          </div>
+        )}
+
         <button className="auth-close" onClick={onClose}>×</button>
 
         <span className="auth-eyebrow">RestoCabana</span>
@@ -38,6 +84,7 @@ export default function Login({ onClose, onSwitchToRegister }) {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              required
             />
           </div>
 
@@ -47,19 +94,16 @@ export default function Login({ onClose, onSwitchToRegister }) {
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              required
             />
           </div>
 
-          <div className="auth-row">
-            <label className="auth-checkbox">
-              <input type="checkbox" />
-              <span /> Remember me
-            </label>
-            <span className="auth-link">Forgot password?</span>
-          </div>
-
-          <button className="auth-primary-btn">
-            Sign In
+          <button
+            type="submit"
+            className="auth-primary-btn"
+            disabled={loading}
+          >
+            {loading ? "Signing In..." : "Sign In"}
           </button>
         </form>
 

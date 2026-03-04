@@ -1,25 +1,45 @@
 .home-container {
   background: #020617;
-  color: white;
+  color: #f8f9fa;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
 }
 
-/* ================= HERO ================= */
+/* HERO */
 .hero-full {
-  min-height: 100vh;
-  background-image: url("https://images.unsplash.com/photo-1540189549336-e6e99c3679fe");
-  background-size: 120%;
-  background-position: center;
-  display: flex;
-  justify-content: center;
-  align-items: center;
   position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 2s ease-in-out;
+  z-index: 0;
+}
+
+.hero-bg.active {
+  opacity: 1;
+  animation: kenBurns 10s ease-out forwards;
+}
+
+@keyframes kenBurns {
+  from { transform: scale(1); }
+  to { transform: scale(1.15); }
 }
 
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0,0,0,0.6);
+  background: linear-gradient(to bottom, rgba(0,0,0,0.7), rgba(0,0,0,0.4));
+  z-index: 1;
 }
 
 .hero-content {
@@ -29,31 +49,51 @@
 
 .hero-title {
   font-family: "Playfair Display", serif;
-  font-size: 72px;
-  margin-bottom: 24px;
+  font-size: clamp(60px, 9vw, 90px);
+  line-height: 1;
+}
+
+.hero-title span {
+  color: #d4af37;
+  display: block;
+  font-style: italic;
 }
 
 .hero-buttons {
   display: flex;
-  gap: 14px;
   justify-content: center;
+  gap: 30px;
+  margin-top: 50px;
   flex-wrap: wrap;
 }
 
 .hero-btn {
-  border: 1px solid white;
-  padding: 10px 22px;
-  color: white;
-  text-decoration: none;
+  background: transparent;
+  border: 1px solid rgba(212, 175, 55, 0.8);
+  color: #fff;
+  padding: 16px 45px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  transition: 0.4s ease;
+  cursor: pointer;
+}
+
+.hero-btn:hover {
+  background: #d4af37;
+  color: #000;
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+  transform: scale(1.05);
 }
 
 .hero-footer-text {
-  margin-top: 14px;
+  margin-top: 30px;
   font-size: 12px;
-  opacity: 0.8;
+  letter-spacing: 1px;
+  color: rgba(255,255,255,0.6);
 }
 
-/* ================= CHEF ================= */
+/* CHEF SECTION */
 .chef-philosophy {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -64,79 +104,30 @@
 
 .chef-image img {
   width: 100%;
-  max-width: 480px;
-  border-radius: 12px;
-  box-shadow: 0 40px 80px rgba(0,0,0,0.7);
-}
-
-.chef-eyebrow {
-  font-size: 11px;
-  letter-spacing: 3px;
-  opacity: 0.6;
+  border-radius: 4px;
 }
 
 .chef-quote {
   font-family: "Playfair Display", serif;
-  font-size: 42px;
-  margin: 28px 0;
+  font-size: 28px;
+  margin: 20px 0;
 }
 
-.chef-story {
-  font-size: 16px;
-  line-height: 1.8;
-  opacity: 0.75;
-}
-
-/* ================= INTRO ================= */
-.specials-intro {
-  padding: 120px 40px 80px;
-  text-align: center;
-}
-
-.specials-eyebrow {
-  font-size: 11px;
-  letter-spacing: 3px;
-  opacity: 0.6;
-}
-
-.specials-heading {
-  font-family: "Playfair Display", serif;
-  font-size: 48px;
-  margin: 18px 0;
-}
-
-.specials-subtext {
-  max-width: 640px;
-  margin: auto;
-  font-size: 16px;
-  opacity: 0.75;
-}
-
-/* ================= GRID ================= */
+/* SIGNATURE GRID */
 .signature-editorial {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  min-height: 80vh;
+  min-height: 90vh;
+  background: #000;
 }
 
 .editorial-column {
   position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-right: 1px solid rgba(255,255,255,0.1);
   overflow: hidden;
-}
-
-.editorial-column:last-child {
-  border-right: none;
-}
-
-.editorial-title {
-  font-family: "Playfair Display", serif;
-  font-size: 42px;
-  z-index: 2;
-  transition: 0.4s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
 }
 
 .editorial-bg {
@@ -144,66 +135,78 @@
   inset: 0;
   background-size: cover;
   background-position: center;
-  opacity: 0;
-  transform: scale(1.1);
-  transition: 0.6s;
+  opacity: 0.2;
+  filter: grayscale(100%) brightness(0.5);
+  transition: 1s cubic-bezier(0.19,1,0.22,1);
 }
 
-.editorial-bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(0,0,0,0.6);
+.editorial-content {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+}
+
+.editorial-title {
+  font-family: "Playfair Display", serif;
+  font-size: 26px;
+  transition: 0.5s ease;
+}
+
+.editorial-line {
+  width: 40px;
+  height: 1px;
+  background: #d4af37;
+  margin: 15px auto 0;
+  transition: 0.5s ease;
 }
 
 .editorial-column:hover .editorial-bg {
   opacity: 1;
-  transform: scale(1);
-}
-
-.editorial-column:hover .editorial-title {
-  color: #fbbf24;
+  filter: grayscale(0%) brightness(0.9);
   transform: scale(1.05);
 }
 
-/* ================= RESPONSIVE ================= */
-@media (max-width: 1000px) {
-  .signature-editorial {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .chef-philosophy {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
+.editorial-column:hover .editorial-title {
+  transform: scale(1.15);
 }
 
-@media (max-width: 600px) {
-  .signature-editorial {
-    grid-template-columns: 1fr;
-  }
-}
-.hero-buttons {
-  display: flex;
-  gap: 15px;
-  justify-content: center;
-  flex-wrap: wrap;
+.editorial-column:hover .editorial-line {
+  width: 100px;
 }
 
-.hero-btn {
-  background: transparent;
-  border: 1px solid #d4af37;
-  color: #fff;
-  padding: 12px 30px;
-  font-size: 13px;
-  letter-spacing: 2px;
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+  .signature-editorial { grid-template-columns: repeat(2, 1fr); }
+  .chef-philosophy { grid-template-columns: 1fr; padding: 80px 40px; }
+}
+
+@media (max-width: 650px) {
+  .signature-editorial { grid-template-columns: 1fr; }
+}
+
+.signature-intro {
+  text-align: center;
+  padding: 120px 20px 60px;
+  background: #020617;
+}
+
+.signature-eyebrow {
+  color: #d4af37;
+  letter-spacing: 3px;
+  font-size: 12px;
   text-transform: uppercase;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  font-family: inherit; /* Ensures it uses your luxury font */
 }
 
-.hero-btn:hover {
-  background: #d4af37;
-  color: #000;
+.signature-heading {
+  font-family: "Playfair Display", serif;
+  font-size: 42px;
+  margin: 20px 0;
+}
+
+.signature-description {
+  max-width: 700px;
+  margin: 0 auto;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.8;
+  font-size: 16px;
 }

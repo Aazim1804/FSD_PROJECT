@@ -1,10 +1,4 @@
-import React, { useState } from "react";
-import { 
-  createUserWithEmailAndPassword, 
-  signInWithPopup, 
-  sendEmailVerification 
-} from "firebase/auth";
-import { auth, googleProvider, facebookProvider } from "../firebase.js"; 
+import { useState } from "react";
 import "../Styles/Register.css";
 
 export default function Registration({ onClose, onSwitchToLogin }) {
@@ -12,55 +6,65 @@ export default function Registration({ onClose, onSwitchToLogin }) {
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [error, setError] = useState("");
-  const [isSent, setIsSent] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
 
   const handleRegister = async (e) => {
     e.preventDefault();
+    console.log("REGISTER CLICKED");
     setError("");
-    setLoading(true);
 
     if (password !== confirm) {
       setError("Passwords do not match");
-      setLoading(false);
       return;
     }
 
+    setLoading(true);
+
     try {
-      // Creates and stores credentials in Firebase Auth database
-      const res = await createUserWithEmailAndPassword(auth, email, password);
-      
-      // Sends verification link to the manual email provided
-      await sendEmailVerification(res.user);
-      
-      setIsSent(true); 
+      const res = await fetch("http://localhost:5000/api/auth/register", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email, password }),
+      });
+
+      const data = await res.json();
+      console.log("REGISTER RESPONSE:", data);
+
+      if (!res.ok) {
+        setError(data.message || "Registration failed");
+        return;
+      }
+
+      setSuccess(true);
     } catch (err) {
-      setError(err.message.replace("Firebase: ", ""));
+      console.error(err);
+      setError("Server error. Try again later.");
     } finally {
       setLoading(false);
     }
   };
 
-  const handleSocialRegister = async (provider) => {
-    setError("");
-    try {
-      const result = await signInWithPopup(auth, provider);
-      if (result.user) {
-        onClose(); 
-      }
-    } catch (err) {
-      setError("Social registration failed. Try email.");
-    }
-  };
-
-  if (isSent) {
+  // ✅ Success screen
+  if (success) {
     return (
       <div className="auth-overlay">
-        <div className="auth-card" style={{ textAlign: "center", padding: "40px" }}>
-          <div style={{ fontSize: "50px", marginBottom: "20px" }}>✉️</div>
-          <h2 className="auth-title" style={{ color: "#d4af37" }}>Check Your Mail</h2>
-          <p className="auth-subtitle">We have registered your details. Please click the link in <b>{email}</b> to activate your account.</p>
-          <button className="auth-primary-btn" onClick={onClose}>Finish</button>
+        <div className="auth-card" style={{ textAlign: "center" }}>
+          <h2 className="auth-title" style={{ color: "#d4af37" }}>
+            Account Created 🎉
+          </h2>
+          <p className="auth-subtitle">
+            Your account has been successfully created.
+          </p>
+          <button
+            type="button"
+            className="auth-primary-btn"
+            onClick={onSwitchToLogin}
+          >
+            Go to Login
+          </button>
         </div>
       </div>
     );
@@ -70,57 +74,57 @@ export default function Registration({ onClose, onSwitchToLogin }) {
     <div className="auth-overlay">
       <div className="auth-card">
         <button className="auth-close" onClick={onClose}>×</button>
+
         <span className="auth-eyebrow">RestoCabana</span>
         <h2 className="auth-title">Create Account</h2>
-        
-        {error && <div className="auth-error-box" style={styles.errorBox}>{error}</div>}
+
+        {error && <div className="auth-error-box">{error}</div>}
 
         <form onSubmit={handleRegister}>
           <div className="auth-group">
             <label>Email</label>
-            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
           </div>
+
           <div className="auth-group">
             <label>Password</label>
-            <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
           </div>
+
           <div className="auth-group">
             <label>Confirm Password</label>
-            <input type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} required />
+            <input
+              type="password"
+              value={confirm}
+              onChange={(e) => setConfirm(e.target.value)}
+              required
+            />
           </div>
-          <button type="submit" className="auth-primary-btn" disabled={loading}>
+
+          <button
+            type="submit"
+            className="auth-primary-btn"
+            disabled={loading}
+          >
             {loading ? "Creating Account..." : "Register"}
           </button>
         </form>
 
-        <div className="auth-divider"><span>OR</span></div>
-
-        <div className="social-auth-group">
-          <button className="social-btn google" onClick={() => handleSocialRegister(googleProvider)}>
-            Continue with Google
-          </button>
-          <button className="social-btn facebook" onClick={() => handleSocialRegister(facebookProvider)}>
-            Continue with Facebook
-          </button>
-        </div>
-
         <p className="auth-footer">
-          Already a member? <span onClick={onSwitchToLogin} style={{cursor:'pointer', color:'#d4af37'}}>Sign in</span>
+          Already have an account?
+          <span onClick={onSwitchToLogin}> Sign in</span>
         </p>
       </div>
     </div>
   );
 }
-
-const styles = {
-  errorBox: {
-    background: "rgba(255, 77, 77, 0.1)",
-    border: "1px solid #ff4d4d",
-    color: "#ff4d4d",
-    padding: "10px",
-    borderRadius: "4px",
-    fontSize: "0.8rem",
-    marginBottom: "15px",
-    textAlign: "center"
-  }
-};

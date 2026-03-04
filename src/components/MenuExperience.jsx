@@ -10,19 +10,19 @@ const menuData = {
     route: "/menu/starters",
   },
   Mains: {
-    img: "https://plus.unsplash.com/premium_photo-1667682942059-33ee7a49cb28?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8Zm9vZCUyMGFlc3RoZXRpY3xlbnwwfHwwfHx8MA%3D%3D",
+    img: "https://plus.unsplash.com/premium_photo-1667682942059-33ee7a49cb28?w=500&auto=format&fit=crop&q=60",
     title: "Mains",
     desc: "Our most celebrated dishes, rooted in tradition and elevated by craft.",
     route: "/menu/mains",
   },
   Seafood: {
-    img: "https://plus.unsplash.com/premium_photo-1708077028677-df5154bc19de?q=80&w=688&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    img: "https://plus.unsplash.com/premium_photo-1708077028677-df5154bc19de?q=80&w=688&auto=format&fit=crop",
     title: "Seafood",
     desc: "Fresh coastal inspirations prepared with regional flavors and balance.",
     route: "/menu/seafood",
   },
   Desserts: {
-    img: "https://images.unsplash.com/photo-1674403442429-95df05a192e6?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", // ✅ WORKING
+    img: "https://images.unsplash.com/photo-1674403442429-95df05a192e6?q=80&w=764&auto=format&fit=crop",
     title: "Desserts",
     desc: "Classic and contemporary sweets crafted to conclude the experience.",
     route: "/menu/desserts",
@@ -41,6 +41,8 @@ const fallbackImage =
 const MenuExperience = () => {
   const [active, setActive] = useState("Starters");
   const navigate = useNavigate();
+
+  const currentItem = menuData[active] || menuData["Starters"];
 
   return (
     <div className="menu-page">
@@ -77,16 +79,21 @@ const MenuExperience = () => {
         {/* RIGHT PANEL */}
         <div className="menu-right">
           <div className="menu-preview">
+
+            {/* KEY FIX: key forces re-render safely */}
             <img
-              src={menuData[active].img}
+              key={currentItem.img}
+              src={currentItem.img || fallbackImage}
               alt={active}
               onError={(e) => {
                 e.target.src = fallbackImage;
               }}
+              className="menu-image"
             />
+
             <div className="menu-preview-overlay">
-              <h2>{menuData[active].title}</h2>
-              <p>{menuData[active].desc}</p>
+              <h2>{currentItem.title}</h2>
+              <p>{currentItem.desc}</p>
               <span className="menu-hint">Click to explore</span>
             </div>
           </div>
