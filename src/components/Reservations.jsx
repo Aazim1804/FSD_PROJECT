@@ -1,28 +1,28 @@
 import { useEffect, useState } from "react";
 import "../Styles/Reservations.css";
+import kochi from "../images/kochi.jpg";
+import munnar from "../images/munnar.jpg";
+import kovalam from "../images/kovalam.jpg";
+import wayanad from "../images/wayanad.jpg";
+import bangalore from "../images/bangalore.jpg";
+import mumbai from "../images/mumbai.jpg";
 
 export default function Reservations() {
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
 
   const getLocationImage = (location) => {
-    const images = {
-      beachside:
-        "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&q=80&w=1000",
-      downtown:
-        "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=80&w=1000",
-      uptown:
-        "https://images.unsplash.com/photo-1544148103-0773bf10d330",
-      obsidian:
-        "https://media.istockphoto.com/id/1126687457/photo/luxury-restaurant-table-with-beautiful-landscape-view-in-alpine-mountains.webp?a=1&b=1&s=612x612&w=0&k=20&c=zLgb7vY5YIM2azhNG-W_OJiZ3Gec3d0LPUs5uAxYMag=",
-      sakura:
-       "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&q=80&w=1000",
-      velvet:
-         "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&q=80&w=1000",
-    };
-
-    return images[location] || images.beachside;
+  const images = {
+    kochi: kochi,
+    munnar: munnar,
+    kovalam: kovalam,
+    wayanad: wayanad,
+    bangalore: bangalore,
+    mumbai: mumbai,
   };
+
+  return images[location?.toLowerCase()] || kochi;
+};
 
   useEffect(() => {
     const fetchBookings = async () => {
@@ -70,8 +70,10 @@ export default function Reservations() {
               key={b._id}
               className="reservation-card"
               style={{
-                backgroundImage: `url(${getLocationImage(b.location)})`,
-              }}
+                    backgroundImage: `url(${getLocationImage(b.location)})`,
+                    backgroundSize: "cover",
+                    backgroundPosition: "center",
+          }}
             >
               <div className="reservation-overlay">
                 <div className="reservation-info">

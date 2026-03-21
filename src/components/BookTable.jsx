@@ -1,8 +1,11 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import "../Styles/BookTable.css";
 
 const BookTable = () => {
   const [guests, setGuests] = useState(2);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
     location: "",
@@ -13,6 +16,11 @@ const BookTable = () => {
     occasion: "",
     specialRequests: "",
   });
+
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    setIsLoggedIn(!!token);
+  }, []);
 
   const handleChange = (e) => {
     setFormData({
@@ -26,6 +34,8 @@ const BookTable = () => {
 
     try {
       const token = localStorage.getItem("token");
+
+      console.log("Token from localStorage:", token);
 
       if (!token) {
         alert("Please login first.");
@@ -47,7 +57,11 @@ const BookTable = () => {
         }
       );
 
+      console.log("Response status:", response.status);
+
       const data = await response.json();
+
+      console.log("Response data:", data);
 
       if (response.ok) {
         alert("Reservation Confirmed ✨");
@@ -61,12 +75,18 @@ const BookTable = () => {
           specialRequests: "",
         });
         setGuests(2);
+      } else if (response.status === 401) {
+        alert("Session expired. Please log out and log in again.");
+        localStorage.removeItem("token");
+        localStorage.removeItem("role");
+        setIsLoggedIn(false);
+        navigate("/");
       } else {
-        alert(data.message || "Something went wrong");
+        alert(data.message || data.error || "Something went wrong");
       }
     } catch (error) {
-      console.error(error);
-      alert("Server error");
+      console.error("Booking error:", error);
+      alert("Server error: " + error.message);
     }
   };
 
@@ -98,23 +118,37 @@ const BookTable = () => {
         <form className="booking-form" onSubmit={handleSubmit}>
           <h2 className="form-title">Reservation Details</h2>
 
+          {!isLoggedIn && (
+            <div style={{
+              padding: "12px",
+              marginBottom: "20px",
+              backgroundColor: "#fff3cd",
+              borderRadius: "8px",
+              color: "#856404",
+              border: "1px solid #ffeaa7"
+            }}>
+              ⚠️ Please log in first to make a reservation
+            </div>
+          )}
+
           {/* LOCATION */}
           <div className="form-group">
             <label>Select Location</label>
             <select
-              name="location"
-              value={formData.location}
-              onChange={handleChange}
-              required
-            >
-              <option value="">Choose a location</option>
-              <option value="downtown">The Azure Coast</option>
-              <option value="beachside">Golden Hour Atrium</option>
-              <option value="uptown">The Ivy Veranda</option>
-              <option value="obsidian">The Obsidian Peak</option>
-              <option value="sakura">Sakura Pavilion</option>
-              <option value="velvet">The Velvet Loft</option>
-            </select>
+  name="location"
+  value={formData.location}
+  onChange={handleChange}
+  required
+>
+  <option value="">Choose a location</option>
+
+  <option value="Kochi">The Malabar Harbor</option>
+<option value="Munnar">Highland Spice Pavilion</option>
+<option value="Kovalam">The Arabian Coast Deck</option>
+<option value="Wayanad">Rainforest Spice Estate</option>
+<option value="Bangalore">The Spice Capital Atrium</option>
+<option value="Mumbai">The Malabar Skyline</option>
+</select>
           </div>
 
           <div className="form-group">

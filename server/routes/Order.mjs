@@ -89,5 +89,37 @@ router.put("/:id/status", auth, async (req, res) => {
     res.status(500).json({ error: error.message });
   }
 });
+// GET ALL ORDERS (ADMIN)
+router.get("/admin", auth, async (req, res) => {
+  try {
+    if (req.user.role !== "admin") {
+      return res.status(403).json({ message: "Access denied" });
+    }
+
+    const orders = await Order.find().sort({ createdAt: -1 });
+    res.json(orders);
+
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+router.put("/:id/status", auth, async (req, res) => {
+  try {
+    if (req.user.role !== "admin") {
+      return res.status(403).json({ message: "Access denied" });
+    }
+
+    const updated = await Order.findByIdAndUpdate(
+      req.params.id,
+      { status: req.body.status },
+      { new: true }
+    );
+
+    res.json(updated);
+
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
 
 export default router;

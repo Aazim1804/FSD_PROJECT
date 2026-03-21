@@ -31,7 +31,7 @@ router.post("/register", async (req, res) => {
     const newUser = await User.create({
       email,
       password: hashedPassword,
-      role: "customer",
+      role: email === "admin@restocabana.com" ? "admin" : "customer",
     });
 
     /* 📧 SEND WELCOME EMAIL */
@@ -94,9 +94,15 @@ router.post("/login", async (req, res) => {
 
 /* ================= AUTH MIDDLEWARE ================= */
 export const auth = (req, res, next) => {
-  const token = req.header("Authorization")?.replace("Bearer ", "");
+  const authHeader = req.header("Authorization");
+  const token = authHeader?.replace("Bearer ", "");
+
+  console.log("=== AUTH CHECK ===");
+  console.log("Authorization header:", authHeader);
+  console.log("Extracted token:", token);
 
   if (!token) {
+    console.log("❌ No token provided");
     return res.status(401).json({
       message: "Access denied. No token provided.",
     });
@@ -104,8 +110,10 @@ export const auth = (req, res, next) => {
 
   try {
     const decoded = jwt.verify(token, "SECRET_KEY");
+    console.log("✅ Token verified successfully. User ID:", decoded.id);
 
     if (!mongoose.Types.ObjectId.isValid(decoded.id)) {
+      console.log("❌ Invalid user id in token:", decoded.id);
       return res.status(400).json({
         message: "Invalid user id in token.",
       });
@@ -115,7 +123,11 @@ export const auth = (req, res, next) => {
     next();
 
   } catch (err) {
-    res.status(401).json({ message: "Invalid token." });
+    console.log("❌ Token verification failed:", err.message);
+    res.status(401).json({ 
+      message: "Invalid token.",
+      error: err.message
+    });
   }
 };
 

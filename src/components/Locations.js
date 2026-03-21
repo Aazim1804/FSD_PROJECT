@@ -1,55 +1,66 @@
 import React from "react";
 import "../Styles/Locations.css";
+import kochi from "../images/kochi.jpg";
+import munnar from "../images/munnar.jpg";
+import kovalam from "../images/kovalam.jpg";
+import wayanad from "../images/wayanad.jpg";
+import bangalore from "../images/bangalore.jpg";
+import mumbai from "../images/mumbai.jpg";
 
 const branches = [
-  {
-    id: 1,
-    name: "The Azure Coast",
-    city: "Monaco",
-    address: "12 Avenue des Beaux-Arts, Monte Carlo",
-    image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&q=80&w=1000",
-    description: "Experience fine dining with an uninterrupted view of the Mediterranean horizon, where the sea meets the sky."
-  },
-  {
-    id: 2,
-    name: "Golden Hour Atrium",
-    city: "Dubai",
-    address: "Burj Khalifa District, Level 42",
-    image: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=80&w=1000",
-    description: "A glass-walled sanctuary where the desert sun meets contemporary luxury and curated culinary arts."
-  },
-  {
-    id: 3,
-    name: "The Ivy Veranda",
-    city: "London",
-    address: "24 Mayfair Gardens, London W1J",
-    image: "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&q=80&w=1000",
-    description: "An intimate, botanical escape hidden in the heart of the historic Mayfair district."
-  },
-  {
-    id: 4,
-    name: "The Obsidian Peak",
-    city: "Zermatt",
-    address: "Matterhorn Ridge, Penthouse 1",
-    image: "https://media.istockphoto.com/id/1126687457/photo/luxury-restaurant-table-with-beautiful-landscape-view-in-alpine-mountains.webp?a=1&b=1&s=612x612&w=0&k=20&c=zLgb7vY5YIM2azhNG-W_OJiZ3Gec3d0LPUs5uAxYMag=",
-    description: "Dine amidst the clouds in our glass-encased peak, offering a 360-degree view of the Swiss Alps."
-  },
-  {
-    id: 5,
-    name: "Sakura Pavilion",
-    city: "Kyoto",
-    address: "Gion District, Heritage Lane",
-    image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&q=80&w=1000",
-    description: "A zen-inspired sanctuary blending traditional Japanese architecture with modern luxury."
-  },
-  {
-    id: 6,
-    name: "The Velvet Loft",
-    city: "Paris",
-    address: "6th Arrondissement, Rooftop Terrace",
-    image: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&q=80&w=1000",
-    description: "An evening escape overlooking the sparkling Eiffel Tower, defined by rich textures and intimate lighting."
-  }
+{
+id: 1,
+name: "The Malabar Harbor",
+city: "Kochi, Kerala",
+address: "Fort Kochi Waterfront, Kerala",
+image: kochi,
+description: "Waterfront seafood fine dining inspired by the spice ports and colonial charm of historic Fort Kochi."
+},
+
+{
+id: 2,
+name: "Highland Spice Pavilion",
+city: "Munnar, Kerala",
+address: "Tea Valley Ridge, Munnar Hills",
+image: munnar,
+description: "A serene hilltop restaurant overlooking lush tea plantations, celebrating Kerala's mountain flavors."
+},
+
+{
+id: 3,
+name: "The Arabian Coast Deck",
+city: "Kovalam, Kerala",
+address: "Lighthouse Beach Road, Kovalam",
+image: kovalam,
+description: "Sunset beachside dining featuring Kerala's legendary seafood and coastal spice traditions."
+},
+
+{
+id: 4,
+name: "Rainforest Spice Estate",
+city: "Wayanad, Kerala",
+address: "Western Ghats Rainforest Reserve",
+image: wayanad,
+description: "A forest-inspired culinary retreat surrounded by misty hills and aromatic spice plantations."
+},
+
+{
+id: 5,
+name: "The Spice Capital Atrium",
+city: "Bangalore, Karnataka",
+address: "Indiranagar Culinary District, Bangalore",
+image: bangalore,
+description: "A contemporary Kerala dining experience bringing Malabar spices to Bangalore's vibrant food scene."
+},
+
+{
+id: 6,
+name: "The Malabar Skyline",
+city: "Mumbai, Maharashtra",
+address: "Marine Drive Rooftop Terrace",
+image: mumbai,
+description: "Luxury rooftop dining overlooking the Arabian Sea, celebrating the elegance of Kerala cuisine."
+}
 ];
 
 const Locations = () => {
@@ -59,6 +70,7 @@ const Locations = () => {
         <span className="gold-eyebrow">The World of RestoCabana</span>
         <h1>Global Branches</h1>
         <div className="header-divider"></div>
+        <p className="locations-tagline">Discover RestoCabana across India's most breathtaking destinations.</p>
       </div>
 
       <div className="locations-grid">
@@ -72,7 +84,7 @@ const Locations = () => {
               <h3>{branch.name}</h3>
               <p className="location-address">{branch.address}</p>
               <p className="location-description">{branch.description}</p>
-              <button className="explore-btn">Explore Venue</button>
+
             </div>
           </div>
         ))}

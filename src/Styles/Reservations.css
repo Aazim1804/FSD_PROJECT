@@ -22,6 +22,7 @@
   border-radius: 20px;
   background-size: cover;
   background-position: center;
+  background-repeat: no-repeat;
   position: relative;
   overflow: hidden;
   transition: transform 0.5s ease, box-shadow 0.5s ease;
@@ -34,16 +35,18 @@
 
 .reservation-overlay {
   height: 100%;
+  width: 100%;
   padding: 40px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+
+  /* lighter overlay so image is visible */
   background: linear-gradient(
     to right,
-    rgba(0, 0, 0, 0.9),
-    rgba(0, 0, 0, 0.6)
+    rgba(0, 0, 0, 0.75),
+    rgba(0, 0, 0, 0.35)
   );
-  backdrop-filter: blur(4px);
 }
 
 .location-title {
@@ -56,6 +59,7 @@
 .reservation-info p {
   margin: 6px 0;
   font-size: 15px;
+  color: #ddd;
 }
 
 .status-badge {
@@ -63,6 +67,7 @@
   border-radius: 50px;
   font-weight: 600;
   text-transform: uppercase;
+  font-size: 14px;
 }
 
 .status-badge.pending {
@@ -72,8 +77,10 @@
 
 .status-badge.confirmed {
   background: #2ecc71;
+  color: white;
 }
 
 .status-badge.cancelled {
   background: #c0392b;
+  color: white;
 }

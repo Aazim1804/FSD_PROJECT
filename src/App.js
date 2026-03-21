@@ -18,14 +18,14 @@ import OrderSuccess from "./components/OrderSuccess";
 import Locations from "./components/Locations";
 import Login from "./components/Login";
 
-import AdminLayout from "./admin/AdminLayout";
-import Dashboard from "./admin/Dashboard";
-import AdminRoute from "./admin/AdminRoute";
-import ReservationTable from "./components/ReservationTable";
 import Reservations from "./components/Reservations";
 import CustomerRoute from "./components/CustomerRoute";
 import TrackOrders from "./components/TrackOrders";
+import ManagerDashboard from "./manager/ManagerDashboard";
+import Beverages from "./components/Beverages";
 
+import AdminDashboard from "./admin/AdminDashboard";
+import AdminRoute from "./components/AdminRoute"; // ✅ make sure this exists
 
 import "./App.css";
 
@@ -37,6 +37,7 @@ function App() {
       <Navbar setShowLogin={setShowLogin} />
 
       <Routes>
+        {/* PUBLIC ROUTES */}
         <Route path="/" element={<Home />} />
         <Route path="/book-table" element={<BookTable />} />
         <Route path="/nearby" element={<NearbyRestaurants />} />
@@ -45,34 +46,40 @@ function App() {
         <Route path="/menu/mains" element={<MainCourseMenu />} />
         <Route path="/menu/seafood" element={<SeafoodMenu />} />
         <Route path="/menu/desserts" element={<DessertsMenu />} />
+        <Route path="/menu/beverages" element={<Beverages />} />
+
         <Route path="/delivery" element={<Delivery />} />
         <Route path="/locations" element={<Locations />} />
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/place-order" element={<PlaceOrder />} />
         <Route path="/order-success" element={<OrderSuccess />} />
         <Route path="/track-orders" element={<TrackOrders />} />
-        <Route
-        path="/reservations"
-        element={
-        <CustomerRoute>
-        <Reservations />
-        </CustomerRoute>
-    }
-/>
 
-        {/* Admin Protected Routes */}
+        {/* CUSTOMER PROTECTED */}
+        <Route
+          path="/reservations"
+          element={
+            <CustomerRoute>
+              <Reservations />
+            </CustomerRoute>
+          }
+        />
+
+        {/* MANAGER */}
+        <Route path="/manager-dashboard" element={<ManagerDashboard />} />
+
+        {/* ADMIN (FIXED ✅) */}
         <Route
           path="/admin-dashboard"
           element={
             <AdminRoute>
-              <AdminLayout />
+              <AdminDashboard />
             </AdminRoute>
           }
-        >
-          <Route index element={<Dashboard />} />
-        </Route>
+        />
       </Routes>
 
+      {/* LOGIN MODAL */}
       {showLogin && (
         <Login onClose={() => setShowLogin(false)} />
       )}

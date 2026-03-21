@@ -17,7 +17,11 @@ const userSchema = new mongoose.Schema({
   createdAt: {
     type: Date,
     default: Date.now
-  }
+  },
+  branch:{
+  type: String,
+  default: null
+}
 });
 
 export default mongoose.model("User", userSchema);

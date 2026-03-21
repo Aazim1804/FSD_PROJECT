@@ -13,7 +13,7 @@ const transporter = nodemailer.createTransport({
   service: "gmail",
   auth: {
     user: "aazim.rahman555@gmail.com",
-    pass: "frslbhaepadajgml", // no spaces
+    pass: "frslbhaepadajgml"
   },
 });
 
@@ -32,6 +32,7 @@ router.post("/create", auth, async (req, res) => {
     } = req.body;
 
     const user = await User.findById(req.user.id);
+
     if (!user) {
       return res.status(404).json({ error: "User not found" });
     }
@@ -52,33 +53,39 @@ router.post("/create", auth, async (req, res) => {
 
     await newBooking.save();
 
-    /* 📧 SEND RESERVATION CREATED EMAIL */
+    /* ================= EMAIL: BOOKING RECEIVED ================= */
+
     await transporter.sendMail({
-      from: `"RestoCabana" <${process.env.EMAIL_USER}>`,
+      from: `"RestoCabana" <aazim.rahman555@gmail.com>`,
       to: user.email,
       subject: "Your Table Reservation is Received ✨",
       html: `
-        <div style="font-family: Arial, sans-serif; padding:25px;">
-          <h2 style="color:#d4af37;">Reservation Received 🍽️</h2>
-          <p>Your table reservation request has been successfully submitted!</p>
+      <div style="font-family:Arial;padding:25px">
+        <h2 style="color:#d4af37">Reservation Received 🍽️</h2>
 
-          <div style="margin-top:15px; padding:15px; border:1px solid #eee; border-radius:8px;">
-            <p><strong>Location:</strong> ${location}</p>
-            <p><strong>Date:</strong> ${date}</p>
-            <p><strong>Time:</strong> ${time}</p>
-            <p><strong>Guests:</strong> ${guests}</p>
-          </div>
+        <p>Your table reservation request has been successfully submitted!</p>
 
-          <p style="margin-top:20px;">
-            Our team will review and confirm your reservation shortly.
-          </p>
+        <div style="margin-top:15px;padding:15px;border:1px solid #eee;border-radius:8px">
 
-          <p style="margin-top:20px;">
-            ✨ We look forward to hosting you at RestoCabana!
-          </p>
+          <p><strong>Location:</strong> ${location}</p>
+          <p><strong>Date:</strong> ${date}</p>
+          <p><strong>Time:</strong> ${time}</p>
+          <p><strong>Guests:</strong> ${guests}</p>
 
-          <p style="margin-top:30px;">– The RestoCabana Team</p>
         </div>
+
+        <p style="margin-top:20px">
+          Our team will review and confirm your reservation shortly.
+        </p>
+
+        <p style="margin-top:20px">
+          ✨ We look forward to hosting you at RestoCabana!
+        </p>
+
+        <p style="margin-top:30px">
+          – The RestoCabana Team
+        </p>
+      </div>
       `,
     });
 
@@ -90,78 +97,129 @@ router.post("/create", auth, async (req, res) => {
   }
 });
 
+
 /* ================= CUSTOMER: GET MY BOOKINGS ================= */
 router.get("/my", auth, async (req, res) => {
   try {
+
     const bookings = await Booking.find({
-      userId: req.user.id,
+      userId: req.user.id
     }).sort({ createdAt: -1 });
 
     res.json(bookings);
+
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
 });
 
-/* ================= ADMIN: GET ALL BOOKINGS ================= */
+
+/* ================= ADMIN / MANAGER: GET ALL BOOKINGS ================= */
 router.get("/all", auth, async (req, res) => {
   try {
-    if (req.user.role !== "admin") {
+
+    if (req.user.role !== "admin" && req.user.role !== "manager") {
       return res.status(403).json({ message: "Access denied" });
     }
 
     const bookings = await Booking.find().sort({ createdAt: -1 });
 
     res.json(bookings);
+
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
 });
 
-/* ================= ADMIN: UPDATE STATUS ================= */
+
+/* ================= UPDATE BOOKING STATUS ================= */
 router.put("/:id/status", auth, async (req, res) => {
   try {
-    if (req.user.role !== "admin") {
+
+    if (req.user.role !== "admin" && req.user.role !== "manager") {
       return res.status(403).json({ message: "Access denied" });
     }
 
-    const updated = await Booking.findByIdAndUpdate(
-      req.params.id,
-      { status: req.body.status },
-      { new: true }
-    );
+    const { status } = req.body;
 
-    /* 📧 SEND EMAIL WHEN CONFIRMED */
-    if (req.body.status === "Confirmed") {
+    const booking = await Booking.findById(req.params.id);
+
+    if (!booking) {
+      return res.status(404).json({ message: "Reservation not found" });
+    }
+
+    booking.status = status;
+
+    await booking.save();
+
+    /* ================= EMAIL WHEN CONFIRMED ================= */
+
+    if (status === "Confirmed") {
+
       await transporter.sendMail({
-        from: `"RestoCabana" <${process.env.EMAIL_USER}>`,
-        to: updated.email,
+        from: `"RestoCabana" <aazim.rahman555@gmail.com>`,
+        to: booking.email,
         subject: "Your Reservation is Officially Confirmed 🎉",
         html: `
-          <div style="font-family: Arial, sans-serif; padding:25px;">
-            <h2 style="color:#d4af37;">Your Evening Awaits ✨</h2>
-            <p>Great news! Your reservation has been officially confirmed.</p>
+        <div style="font-family:Arial;padding:25px">
 
-            <div style="margin-top:15px; padding:15px; border:1px solid #eee; border-radius:8px;">
-              <p><strong>Location:</strong> ${updated.location}</p>
-              <p><strong>Date:</strong> ${updated.date}</p>
-              <p><strong>Time:</strong> ${updated.time}</p>
-              <p><strong>Guests:</strong> ${updated.guests}</p>
-            </div>
+          <h2 style="color:#d4af37">Your Evening Awaits ✨</h2>
 
-            <p style="margin-top:20px;">
-              We can't wait to host you and create a memorable dining experience.
-            </p>
+          <p>Great news! Your reservation has been officially confirmed.</p>
 
-            <p style="margin-top:30px;">– The RestoCabana Team</p>
+          <div style="margin-top:15px;padding:15px;border:1px solid #eee;border-radius:8px">
+
+            <p><strong>Location:</strong> ${booking.location}</p>
+            <p><strong>Date:</strong> ${booking.date}</p>
+            <p><strong>Time:</strong> ${booking.time}</p>
+            <p><strong>Guests:</strong> ${booking.guests}</p>
+
           </div>
+
+          <p style="margin-top:20px">
+            We can't wait to host you and create a memorable dining experience.
+          </p>
+
+          <p style="margin-top:30px">
+            – The RestoCabana Team
+          </p>
+
+        </div>
         `,
       });
     }
 
-    res.json(updated);
+    res.json(booking);
 
   } catch (error) {
+    console.error("STATUS UPDATE ERROR:", error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+
+/* ================= MANAGER: GET BOOKINGS FOR BRANCH ================= */
+router.get("/manager", auth, async (req, res) => {
+  try {
+
+    if (req.user.role !== "manager") {
+      return res.status(403).json({ message: "Access denied" });
+    }
+
+    const manager = await User.findById(req.user.id);
+
+    if (!manager) {
+      return res.status(404).json({ message: "Manager not found" });
+    }
+
+    const bookings = await Booking.find({
+      location: manager.branch
+    }).sort({ createdAt: -1 });
+
+    res.json(bookings);
+
+  } catch (error) {
+    console.error("MANAGER BOOKING ERROR:", error);
     res.status(500).json({ error: error.message });
   }
 });

@@ -1,29 +1,47 @@
 import express from "express";
 import mongoose from "mongoose";
 import cors from "cors";
+import dotenv from "dotenv";
+
 import authRoutes from "./routes/auth.mjs";
 import bookingRoutes from "./routes/Booking.mjs";
 import orderRoutes from "./routes/Order.mjs";
-import Booking from "./models/Booking.mjs";
-import dotenv from "dotenv";
-
+import adminRoutes from "./routes/Admin.mjs";
+import menuRoutes from "./routes/Menu.mjs";
 
 dotenv.config();
+
 const app = express();
 
-app.use(cors());
+/* ✅ MIDDLEWARE FIRST */
+app.use(
+  cors({
+    origin: [
+      "http://localhost:3000",
+      "https://your-frontend-domain.vercel.app"
+    ],
+    credentials: true
+  })
+);
+
 app.use(express.json());
 
-mongoose 
-  .connect("mongodb://127.0.0.1:27017/restocabana")
+/* ✅ DATABASE */
+mongoose
+  .connect(process.env.MONGO_URI)
   .then(() => console.log("MongoDB connected"))
-  .catch(err => console.error(err));
+  .catch((err) => console.error(err));
 
+/* ✅ ROUTES AFTER MIDDLEWARE */
 app.use("/api/auth", authRoutes);
 app.use("/api/booking", bookingRoutes);
 app.use("/api/order", orderRoutes);
+app.use("/api/admin", adminRoutes);
+app.use("/api/menu", menuRoutes);
 
+/* ✅ SERVER */
+const PORT = process.env.PORT || 5000;
 
-app.listen(5000, () => {
-  console.log("Server running on port 5000");
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });

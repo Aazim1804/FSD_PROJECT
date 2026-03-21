@@ -12,7 +12,7 @@ const Navbar = () => {
 
   const navigate = useNavigate();
 
-  // ✅ Central auth check
+  /* ================= AUTH CHECK ================= */
   const checkAuth = () => {
     const token = localStorage.getItem("token");
     const storedRole = localStorage.getItem("role");
@@ -26,7 +26,7 @@ const Navbar = () => {
     }
   };
 
-  // ✅ Run on mount
+  /* ================= INITIAL LOAD ================= */
   useEffect(() => {
     checkAuth();
 
@@ -35,14 +35,19 @@ const Navbar = () => {
     };
 
     window.addEventListener("storage", handleStorageChange);
-    return () => window.removeEventListener("storage", handleStorageChange);
+
+    return () => {
+      window.removeEventListener("storage", handleStorageChange);
+    };
   }, []);
 
-  // ✅ Logout
+  /* ================= LOGOUT ================= */
   const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("role");
+
     checkAuth();
+
     navigate("/");
   };
 
@@ -79,8 +84,8 @@ const Navbar = () => {
                 <Link className="nav-link" to="/locations">LOCATIONS</Link>
               </li>
 
-              {/* Show only if logged in */}
-              {isLoggedIn && (
+              {/* CUSTOMER LINKS */}
+              {isLoggedIn && role === "customer" && (
                 <>
                   <li className="nav-item">
                     <Link className="nav-link" to="/reservations">
@@ -96,7 +101,7 @@ const Navbar = () => {
                 </>
               )}
 
-              {/* Admin only */}
+              {/* ADMIN DASHBOARD */}
               {isLoggedIn && role === "admin" && (
                 <li className="nav-item">
                   <Link className="nav-link" to="/admin-dashboard">
@@ -104,10 +109,21 @@ const Navbar = () => {
                   </Link>
                 </li>
               )}
+
+              {/* MANAGER DASHBOARD */}
+              {isLoggedIn && role === "manager" && (
+                <li className="nav-item">
+                  <Link className="nav-link" to="/manager-dashboard">
+                    MANAGER
+                  </Link>
+                </li>
+              )}
+
             </ul>
 
             {/* RIGHT SIDE AUTH */}
             <div className="luxury-actions">
+
               {isLoggedIn ? (
                 <div className="d-flex align-items-center">
 
@@ -119,6 +135,7 @@ const Navbar = () => {
                         className="navbar-profile-img"
                       />
                     </div>
+
                     <span className="luxury-profile-text">
                       PROFILE
                     </span>
@@ -132,9 +149,11 @@ const Navbar = () => {
                   >
                     LOGOUT
                   </button>
+
                 </div>
               ) : (
                 <div className="d-flex align-items-center">
+
                   <button
                     className="luxury-btn-minimal"
                     onClick={() => setShowLogin(true)}
@@ -150,8 +169,10 @@ const Navbar = () => {
                   >
                     REGISTER
                   </button>
+
                 </div>
               )}
+
             </div>
 
           </div>
@@ -163,7 +184,7 @@ const Navbar = () => {
         <Login
           onClose={() => {
             setShowLogin(false);
-            checkAuth(); // re-check after login
+            checkAuth();
           }}
           onSwitchToRegister={() => {
             setShowLogin(false);

@@ -1,0 +1,128 @@
+.manager-page{
+  min-height:100vh;
+  background:#0a0a0a;
+  color:#fff;
+  padding:140px 80px;
+}
+
+/* HEADER */
+
+.manager-header{
+  text-align:center;
+  margin-bottom:70px;
+}
+
+.manager-eyebrow{
+  font-size:11px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:#d4af37;
+}
+
+.manager-header h1{
+  font-family:"Playfair Display",serif;
+  font-size:40px;
+  margin:10px 0;
+}
+
+.divider{
+  width:60px;
+  height:2px;
+  background:#d4af37;
+  margin:20px auto;
+}
+
+/* GRID */
+
+.reservation-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+
+/* CARD */
+
+.reservation-card{
+  background:#111;
+  border:1px solid rgba(212,175,55,0.2);
+  padding:25px;
+  border-radius:6px;
+  transition:all .3s ease;
+}
+
+.reservation-card:hover{
+  transform:translateY(-6px);
+  border-color:#d4af37;
+}
+
+/* TEXT */
+
+.reservation-info h3{
+  font-family:"Playfair Display",serif;
+  margin-bottom:10px;
+}
+
+.reservation-meta{
+  font-size:14px;
+  opacity:.7;
+}
+
+/* STATUS */
+
+.status{
+  display:inline-block;
+  margin-top:10px;
+  padding:4px 10px;
+  font-size:12px;
+  border-radius:3px;
+}
+
+.status.pending{
+  background:#f1c40f22;
+  color:#f1c40f;
+}
+
+.status.confirmed{
+  background:#2ecc7122;
+  color:#2ecc71;
+}
+
+.status.cancelled{
+  background:#e74c3c22;
+  color:#e74c3c;
+}
+
+/* ACTIONS */
+
+.reservation-actions{
+  margin-top:20px;
+  display:flex;
+  gap:10px;
+}
+
+.btn-confirm{
+  flex:1;
+  padding:10px;
+  border:none;
+  background:#2ecc71;
+  color:#000;
+  cursor:pointer;
+  border-radius:4px;
+}
+
+.btn-cancel{
+  flex:1;
+  padding:10px;
+  border:none;
+  background:#e74c3c;
+  color:#fff;
+  cursor:pointer;
+  border-radius:4px;
+}
+
+/* EMPTY */
+
+.no-bookings{
+  text-align:center;
+  opacity:.6;
+}
