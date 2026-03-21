@@ -21,7 +21,7 @@ app.use(
     origin: [
       "http://localhost:3000",
       "http://localhost:5173",
-      "https://your-render-url.onrender.com"
+      "https://your-app-name.onrender.com"
     ],
     credentials: true
   })
@@ -45,7 +45,7 @@ app.use("/api/menu", menuRoutes);
 /* SERVE REACT BUILD */
 app.use(express.static(path.join(__dirname, "build")));
 
-app.get("*", (req, res) => {
+app.get("/*", (req, res) => {
   res.sendFile(path.join(__dirname, "build", "index.html"));
 });
 
