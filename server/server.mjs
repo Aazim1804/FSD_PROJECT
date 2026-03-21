@@ -15,7 +15,6 @@ dotenv.config();
 const app = express();
 const __dirname = path.resolve();
 
-/* MIDDLEWARE */
 app.use(
   cors({
     origin: [
@@ -29,27 +28,23 @@ app.use(
 
 app.use(express.json());
 
-/* DATABASE */
 mongoose
   .connect(process.env.MONGO_URI)
   .then(() => console.log("MongoDB connected"))
   .catch((err) => console.error("MongoDB connection error:", err));
 
-/* API ROUTES */
 app.use("/api/auth", authRoutes);
 app.use("/api/booking", bookingRoutes);
 app.use("/api/order", orderRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/menu", menuRoutes);
 
-/* SERVE REACT BUILD */
 app.use(express.static(path.join(__dirname, "build")));
 
-app.get("/*", (req, res) => {
+app.get("/{*any}", (req, res) => {
   res.sendFile(path.join(__dirname, "build", "index.html"));
 });
 
-/* SERVER */
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
