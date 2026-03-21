@@ -9,7 +9,7 @@ export default function ReservationTable() {
     const token = localStorage.getItem("token");
 
     const res = await fetch(
-      "http://localhost:5000/api/booking/all",
+      `${process.env.REACT_APP_API_URL || "http://localhost:5000"}/api/booking/all`,
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -29,7 +29,7 @@ export default function ReservationTable() {
     const token = localStorage.getItem("token");
 
     await fetch(
-      `http://localhost:5000/api/booking/${id}/status`,
+      `${process.env.REACT_APP_API_URL || "http://localhost:5000"}/api/booking/${id}/status`,
       {
         method: "PUT",
         headers: {

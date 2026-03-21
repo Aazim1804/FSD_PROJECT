@@ -20,7 +20,8 @@ app.use(
     origin: [
       "http://localhost:3000",
       "http://localhost:5173",
-      "https://your-app-name.onrender.com"
+      "https://your-app-name.onrender.com",
+      process.env.FRONTEND_URL // Allow Vercel domain via environment variable
     ],
     credentials: true
   })
@@ -39,11 +40,7 @@ app.use("/api/order", orderRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/menu", menuRoutes);
 
-app.use(express.static(path.join(__dirname, "build")));
 
-app.get("/{*any}", (req, res) => {
-  res.sendFile(path.join(__dirname, "build", "index.html"));
-});
 
 const PORT = process.env.PORT || 5000;
 

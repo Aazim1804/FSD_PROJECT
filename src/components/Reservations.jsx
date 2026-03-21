@@ -35,7 +35,7 @@ export default function Reservations() {
 
       try {
         const res = await fetch(
-          "http://localhost:5000/api/booking/my",
+          `${process.env.REACT_APP_API_URL || "http://localhost:5000"}/api/booking/my`,
           {
             headers: {
               Authorization: `Bearer ${token}`,

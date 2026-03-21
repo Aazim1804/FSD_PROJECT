@@ -15,7 +15,7 @@ export default function TrackOrders() {
     const token = localStorage.getItem("token");
     if (!token) return;
 
-    const res = await fetch("http://localhost:5000/api/order/my", {
+    const res = await fetch(`${process.env.REACT_APP_API_URL || "http://localhost:5000"}/api/order/my`, {
       headers: { Authorization: `Bearer ${token}` },
     });
 

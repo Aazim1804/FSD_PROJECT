@@ -8,7 +8,7 @@ export default function ManagerDashboard() {
 
   const fetchBookings = async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/booking/manager", {
+      const res = await fetch(`${process.env.REACT_APP_API_URL || "http://localhost:5000"}/api/booking/manager`, {
         headers: {
           Authorization: `Bearer ${token}`
         }
@@ -38,7 +38,7 @@ export default function ManagerDashboard() {
 
   const updateStatus = async (id, status) => {
     try {
-      await fetch(`http://localhost:5000/api/booking/${id}/status`, {
+      await fetch(`${process.env.REACT_APP_API_URL || "http://localhost:5000"}/api/booking/${id}/status`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",

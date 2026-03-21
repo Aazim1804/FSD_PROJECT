@@ -12,7 +12,7 @@ export default function AdminDashboard() {
       try {
         const token = localStorage.getItem("token");
 
-        const res = await fetch("http://localhost:5000/api/admin/revenue", {
+        const res = await fetch(`${process.env.REACT_APP_API_URL || "http://localhost:5000"}/api/admin/revenue`, {
           headers: { Authorization: `Bearer ${token}` },
         });
 
@@ -31,7 +31,7 @@ export default function AdminDashboard() {
     try {
       const token = localStorage.getItem("token");
 
-      const res = await fetch("http://localhost:5000/api/admin/orders", {
+      const res = await fetch(`${process.env.REACT_APP_API_URL || "http://localhost:5000"}/api/admin/orders`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -51,7 +51,7 @@ export default function AdminDashboard() {
     try {
       const token = localStorage.getItem("token");
 
-      await fetch(`http://localhost:5000/api/admin/orders/${id}`, {
+      await fetch(`${process.env.REACT_APP_API_URL || "http://localhost:5000"}/api/admin/orders/${id}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -74,7 +74,7 @@ export default function AdminDashboard() {
       const token = localStorage.getItem("token");
       const form = new FormData(e.target);
 
-      const res = await fetch("http://localhost:5000/api/menu/add", {
+      const res = await fetch(`${process.env.REACT_APP_API_URL || "http://localhost:5000"}/api/menu/add`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

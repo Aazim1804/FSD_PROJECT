@@ -43,7 +43,7 @@ const BookTable = () => {
       }
 
       const response = await fetch(
-        "http://localhost:5000/api/booking/create",
+        `${process.env.REACT_APP_API_URL || "http://localhost:5000"}/api/booking/create`,
         {
           method: "POST",
           headers: {
